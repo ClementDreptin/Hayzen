@@ -13,7 +13,6 @@ public:
 
     void Reset();
 
-    bool AllowDebugBuilds;
     bool DisplayControlsTexts;
     bool AutoUpdate;
     float Y;

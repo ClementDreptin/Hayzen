@@ -25,9 +25,15 @@ Hayzen is a dynamic library (DLL) for RGH/Jtag/Devkit Xbox 360s that contains mo
 - Call of Duty: Ghosts - Alpha (May 9th 2013 build, `2-iw6mp.exe`)
 - Call of Duty: Future Warfare (NX1, `5-nx1mp_demo.xex`)
 
-### Running debug builds
+### Running debug builds (`2-iw6mp.exe` and `5-nx1mp_demo.xex`)
 
-This feature is enabled by default but can be disabled from the Settings tab of the mod menu. It allows you to run XEX files built in debug mode or EXE files that can normally only run on Devkits, so no need for HvP.xex or RGLoader anymore. More info [here](docs/debug-builds.md).
+> [!IMPORTANT]
+> There used to be a feature that allowed you to run debug builds without using any other plugin. Another popular plugin with the same feature is [HvP2.xex](https://github.com/XeAssert/HvP2).
+> This feature has been removed and you should use [openxbdm](https://github.com/landaire/openxbdm) instead. If you already use xbdm.xex, replace it with openxbdm and make sure the file on you console is still named xbdm.xex. If you don't use xbdm.xex, you should use openxbdm alongside Hayzen.xex if you want to run debug builds.
+
+### Why removing a feature and suggesting another plugin that's not HvP2.xex?
+
+The reason why debug builds normally cannot run without a devkit or RGLoader is because those builds request features that are normally exposed by xbdm.xex. The popular version of xbdm.xex for retail consoles is not maintained anymore and doesn't have those features, so when the game requests them it fails and the game can't start. HvP2.xex and Hayzen.xex were basically "extending" xbdm.xex and providing those features. Ideally, the retail version of xbdm.xex should provide those features, and that's where openxbdm comes in. It's a more complete implementation of the XBDM protocol used by devkits that supports those features requested by the debug builds.
 
 ## Installation
 

@@ -34,7 +34,5 @@ private:
 
     void RenderControlsTexts();
 
-    bool ToggleDebugBuilds(bool enabled);
-
     void SaveSettings();
 };

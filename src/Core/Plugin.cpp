@@ -13,7 +13,6 @@
 #include "Games/SpecOps/MW3/SpecOpsMW3Title.h"
 #include "Games/WaW/WaWTitle.h"
 #include "Modules/AutoUpdater.h"
-#include "Modules/DebugEnabler.h"
 
 Config g_Config("hdd:\\Hayzen.ini");
 
@@ -38,10 +37,6 @@ Plugin::~Plugin()
 {
     m_Running = false;
 
-    // Disable debug builds if needed
-    if (g_Config.AllowDebugBuilds && !IsDevkit())
-        DebugEnabler::Disable();
-
     // Cleanup the currently running title
     delete m_pCurrentTitle;
 }
@@ -57,14 +52,6 @@ HRESULT Plugin::Init()
     // We explicit discard potential errors because the config isn't absolutely necessary
     // to use the plugin
     CreateConfig();
-
-    // Enable debug builds if needed
-    if (g_Config.AllowDebugBuilds && !IsDevkit())
-    {
-        HRESULT hr = DebugEnabler::Enable();
-        if (FAILED(hr))
-            Xam::XNotify("Couldn't enable debug builds", Xam::XNOTIFYUI_TYPE_AVOID_REVIEW);
-    }
 
     // Run the auto updater if needed
     if (g_Config.AutoUpdate)

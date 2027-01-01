@@ -4,7 +4,6 @@
 #include "Core/Config.h"
 #include "Core/Plugin.h"
 #include "Core/UI.h"
-#include "Modules/DebugEnabler.h"
 #include "Options/ClickOption.h"
 #include "Options/ColorPickerOption.h"
 #include "Options/RangeOption.h"
@@ -67,9 +66,6 @@ void Menu::AddSettingsGroup()
     std::vector<std::shared_ptr<Option>> options;
 
     options.emplace_back(MakeOption(ToggleOption, "Show Controls", &g_Config.DisplayControlsTexts));
-
-    if (!IsDevkit())
-        options.emplace_back(MakeOption(ToggleOption, "Allow Debug Builds", [this](bool enabled) { return ToggleDebugBuilds(enabled); }, &g_Config.AllowDebugBuilds));
 
     options.emplace_back(MakeOption(ToggleOption, "Auto Update", &g_Config.AutoUpdate));
 
@@ -214,19 +210,6 @@ void Menu::RenderControlsTexts()
     props.Text = g_pPlugin->GetVersion();
     yOffset += UI::GetTextHeight(props.Text, fontScale) + padding * 3 + borderWidth * 2;
     UI::DrawText(props);
-}
-
-bool Menu::ToggleDebugBuilds(bool enabled)
-{
-    if (!enabled)
-    {
-        DebugEnabler::Disable();
-        return true;
-    }
-
-    HRESULT hr = DebugEnabler::Enable();
-
-    return SUCCEEDED(hr);
 }
 
 void Menu::SaveSettings()
